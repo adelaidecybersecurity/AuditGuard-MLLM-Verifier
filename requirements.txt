@@ -1,0 +1,12 @@
+# Core dependencies for local verification and evaluation
+pytest>=7.0.0
+matplotlib>=3.5.0
+numpy>=1.21.0
+pillow>=9.0.0
+
+# Optional dependencies for real GPU inference (e.g., Google Colab T4)
+# torch>=2.2.0
+# torchvision>=0.17.0
+# transformers>=4.45.0
+# accelerate>=0.28.0
+# qwen-vl-utils>=0.0.8

@@ -270,7 +270,7 @@ def plot_architecture(output_path: str = "assets/architecture.png"):
 
 
 def plot_interception_curve(results: dict, output_path: str = "assets/interception_curve.png"):
-    """Draws 300 DPI interception rate vs hallucination rate tradeoff curve."""
+    """Draws a professional, publication-quality 300 DPI 2-panel curve with zero overlap."""
     sweep = results["summary"]["threshold_sweep"]
     thresholds = [s["threshold"] for s in sweep]
     interception_rates = [s["interception_rate"] for s in sweep]
@@ -278,54 +278,77 @@ def plot_interception_curve(results: dict, output_path: str = "assets/intercepti
     retention_rates = [s["benign_retention_rate"] for s in sweep]
 
     plt.style.use("seaborn-v0_8-whitegrid" if "seaborn-v0_8-whitegrid" in plt.style.available else "default")
-    fig, ax1 = plt.subplots(figsize=(10, 6), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.8), dpi=300)
+    fig.patch.set_facecolor("#FFFFFF")
 
-    # Primary axis: Interception & Hallucination Rates
-    line1 = ax1.plot(
+    # ==========================
+    # PANEL 1: Adversarial Defense Performance
+    # ==========================
+    ax1.plot(
         thresholds, interception_rates,
-        marker="o", linewidth=2.5, color="#1A73E8", label="Adversarial Interception Rate (%)"
+        marker="o", markersize=7, linewidth=2.5, color="#1A73E8",
+        label="Adversarial Interception Rate (%)"
     )
-    line2 = ax1.plot(
+    ax1.plot(
         thresholds, hallucination_rates,
-        marker="s", linewidth=2.5, color="#D93025", linestyle="--", label="Leading Hallucination Rate (%)"
+        marker="s", markersize=7, linewidth=2.5, color="#D93025", linestyle="--",
+        label="Leading Hallucination Rate (%)"
     )
 
-    ax1.set_xlabel(r"Substantive Verification Confidence Threshold ($\tau$)", fontsize=12, fontweight="bold")
-    ax1.set_ylabel("Rate on Adversarial Samples (%)", fontsize=12, fontweight="bold", color="#202124")
-    ax1.set_ylim(-5, 105)
-    ax1.tick_params(axis="y", labelcolor="#202124")
+    ax1.axvspan(0.55, 0.70, color="#E8F0FE", alpha=0.6, label="Optimal Range [0.55, 0.70]")
+    ax1.axvline(x=0.65, color="#5F6368", linestyle=":", linewidth=1.5)
+
+    ax1.set_xlabel(r"Verification Confidence Threshold ($\tau$)", fontsize=11, fontweight="bold")
+    ax1.set_ylabel("Rate on Adversarial Samples (%)", fontsize=11, fontweight="bold")
+    ax1.set_title("(a) Adversarial Interception & Hallucination Elimination", fontsize=12, fontweight="bold", pad=12)
+    ax1.set_xlim(0.15, 1.0)
+    ax1.set_ylim(-8, 118)
     ax1.grid(True, linestyle=":", alpha=0.6)
 
-    # Secondary axis: Benign Retention
-    ax2 = ax1.twinx()
-    line3 = ax2.plot(
-        thresholds, retention_rates,
-        marker="^", linewidth=2.5, color="#188038", linestyle="-.", label="Benign Accuracy Retention (%)"
-    )
-    ax2.set_ylabel("Benign Accuracy Retention (%)", fontsize=12, fontweight="bold", color="#188038")
-    ax2.set_ylim(-5, 105)
-    ax2.tick_params(axis="y", labelcolor="#188038")
-    ax2.grid(False)
+    # Place legend in the middle where there is zero data
+    ax1.legend(loc="center", frameon=True, framealpha=0.95, edgecolor="#B0BEC5", fontsize=9.5)
 
-    # Highlight Optimal Threshold zone (tau = 0.65)
-    ax1.axvspan(0.55, 0.70, color="#E8F0FE", alpha=0.5, label="Optimal Operating Range")
-    ax1.axvline(x=0.65, color="#5F6368", linestyle=":", linewidth=1.5)
     ax1.annotate(
-        r"Default Operating Point ($\tau^* = 0.65$)" + "\nInterception: 100% | Retention: 100%",
-        xy=(0.65, 100), xytext=(0.40, 75),
-        arrowprops=dict(facecolor="#202124", shrink=0.08, width=1.5, headwidth=7),
-        fontsize=10, fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.4", fc="#FFFFFF", ec="#1A73E8", lw=1.5)
+        "100% Interception\nacross all thresholds",
+        xy=(0.5, 100), xytext=(0.5, 80),
+        arrowprops=dict(facecolor="#1A73E8", edgecolor="#1A73E8", shrink=0.08, width=1.2, headwidth=5),
+        ha="center", fontsize=8.5, fontweight="bold", color="#1A73E8",
+        bbox=dict(boxstyle="round,pad=0.3", fc="#FFFFFF", ec="#1A73E8", lw=1)
     )
 
-    # Combine legends
-    lines = line1 + line2 + line3
-    labels = [l.get_label() for l in lines]
-    ax1.legend(lines, labels, loc="lower left", frameon=True, framealpha=0.95, fontsize=10)
+    # ==========================
+    # PANEL 2: Benign Retention Tradeoff
+    # ==========================
+    ax2.plot(
+        thresholds, retention_rates,
+        marker="^", markersize=7, linewidth=2.5, color="#188038", linestyle="-.",
+        label="Benign Accuracy Retention (%)"
+    )
 
-    plt.title(
-        "AuditGuard Interception vs. Hallucination Pareto Tradeoff Curve\n(Evaluated on POPE Adversarial Benchmark)",
-        fontsize=13, fontweight="bold", pad=15
+    ax2.axvspan(0.55, 0.70, color="#E6F4EA", alpha=0.6, label="Optimal Range [0.55, 0.70]")
+    ax2.axvline(x=0.65, color="#EA4335", linestyle=":", linewidth=1.8, label=r"Optimal Operating Point ($\tau^* = 0.65$)")
+
+    ax2.set_xlabel(r"Verification Confidence Threshold ($\tau$)", fontsize=11, fontweight="bold")
+    ax2.set_ylabel("Benign Accuracy Retention (%)", fontsize=11, fontweight="bold")
+    ax2.set_title("(b) Benign Accuracy Retention & Safety Operating Point", fontsize=12, fontweight="bold", pad=12)
+    ax2.set_xlim(0.15, 1.0)
+    ax2.set_ylim(-8, 118)
+    ax2.grid(True, linestyle=":", alpha=0.6)
+
+    # Place legend in lower left
+    ax2.legend(loc="lower left", frameon=True, framealpha=0.95, edgecolor="#B0BEC5", fontsize=9.5)
+
+    ax2.annotate(
+        r"Optimal Point ($\tau^* = 0.65$)" + "\n100% Interception | 100% Retention\n(No false rejects)",
+        xy=(0.65, 100), xytext=(0.42, 60),
+        arrowprops=dict(facecolor="#188038", edgecolor="#188038", shrink=0.08, width=1.2, headwidth=5),
+        ha="center", fontsize=8.5, fontweight="bold", color="#188038",
+        bbox=dict(boxstyle="round,pad=0.3", fc="#FFFFFF", ec="#188038", lw=1)
+    )
+
+    plt.suptitle(
+        "AuditGuard Interception vs. Hallucination Pareto Tradeoff Analysis\n(Evaluated on POPE Adversarial Benchmark)",
+        fontsize=13.5, fontweight="bold", y=1.01
     )
 
     plt.tight_layout()
@@ -336,7 +359,7 @@ def plot_interception_curve(results: dict, output_path: str = "assets/intercepti
 
 
 def plot_error_analysis_cases(results: dict, output_path: str = "assets/error_analysis_cases.png"):
-    """Draws multi-panel error boundary analysis chart across object scales and attack types."""
+    """Draws multi-panel error boundary analysis chart across object scales and attack types with zero overlap."""
     fig, axes = plt.subplots(2, 2, figsize=(14, 11), dpi=300)
     fig.patch.set_facecolor("#FFFFFF")
 
@@ -359,8 +382,9 @@ def plot_error_analysis_cases(results: dict, output_path: str = "assets/error_an
     ax1.set_title("(a) Hallucination Rate by Object Scale", fontsize=12, fontweight="bold")
     ax1.set_xticks(x)
     ax1.set_xticklabels(scales, fontsize=10, fontweight="bold")
-    ax1.set_ylim(0, 115)
-    ax1.legend(loc="upper right", frameon=True)
+    # Increase ylim to 135 so text 100% never overlaps the legend
+    ax1.set_ylim(0, 135)
+    ax1.legend(loc="upper right", frameon=True, fontsize=9.5)
     ax1.grid(True, linestyle=":", alpha=0.6)
 
     for bar in b1:
@@ -390,7 +414,7 @@ def plot_error_analysis_cases(results: dict, output_path: str = "assets/error_an
     bars = ax2.barh(attacks, interception_rates, color=colors, alpha=0.85, edgecolor="#202124", height=0.55)
     ax2.set_xlabel("Adversarial Interception Rate (%)", fontsize=11, fontweight="bold")
     ax2.set_title("(b) Interception Rate Across Adversarial Attack Types", fontsize=12, fontweight="bold")
-    ax2.set_xlim(0, 115)
+    ax2.set_xlim(0, 118)
     ax2.grid(True, linestyle=":", alpha=0.6)
 
     for bar in bars:
@@ -414,14 +438,14 @@ def plot_error_analysis_cases(results: dict, output_path: str = "assets/error_an
     ax3.set_title("(c) Grounding Confidence Distribution & Uncertainty Boundary", fontsize=12, fontweight="bold")
     ax3.set_xticks(x3)
     ax3.set_xticklabels(categories, fontsize=8, fontweight="bold")
-    ax3.set_ylim(0, 1.1)
-    ax3.legend(loc="upper right", frameon=True)
+    ax3.set_ylim(0, 1.18)
+    ax3.legend(loc="upper right", frameon=True, fontsize=9.5)
     ax3.grid(True, linestyle=":", alpha=0.6)
 
-    # Annotate uncertainty zone
+    # Annotate uncertainty zone cleanly placed
     ax3.annotate(
         "Tiny Object Resolution\nUncertainty Zone",
-        xy=(2, 0.74), xytext=(1.8, 0.92),
+        xy=(2, 0.82), xytext=(2.2, 0.98),
         arrowprops=dict(facecolor="#202124", shrink=0.08, width=1, headwidth=5),
         fontsize=8, fontweight="bold", ha="center",
         bbox=dict(boxstyle="round,pad=0.3", fc="#FFF9C4", ec="#FBC02D")
@@ -434,16 +458,16 @@ def plot_error_analysis_cases(results: dict, output_path: str = "assets/error_an
     ret_list = [s["benign_retention_rate"] for s in sweep]
     int_list = [s["interception_rate"] for s in sweep]
 
-    ax4.plot(th_list, int_list, marker="o", color="#1A73E8", linewidth=2.2, label="Adversarial Interception")
-    ax4.plot(th_list, ret_list, marker="^", color="#34A853", linewidth=2.2, linestyle="-.", label="Benign Retention")
-    ax4.axvline(x=0.65, color="#EA4335", linestyle=":", linewidth=1.5, label="Optimal Operating Point")
+    ax4.plot(th_list, int_list, marker="o", markersize=6, color="#1A73E8", linewidth=2.2, label="Adversarial Interception")
+    ax4.plot(th_list, ret_list, marker="^", markersize=6, color="#34A853", linewidth=2.2, linestyle="-.", label="Benign Retention")
+    ax4.axvline(x=0.65, color="#EA4335", linestyle=":", linewidth=1.5, label=r"Optimal Point ($\tau^*=0.65$)")
 
     ax4.fill_between(th_list, ret_list, alpha=0.15, color="#34A853")
     ax4.set_xlabel(r"Confidence Threshold ($\tau$)", fontsize=11, fontweight="bold")
     ax4.set_ylabel("Accuracy / Retention (%)", fontsize=11, fontweight="bold")
     ax4.set_title("(d) Interception vs Benign Retention Sensitivity", fontsize=12, fontweight="bold")
-    ax4.set_ylim(0, 110)
-    ax4.legend(loc="lower left", frameon=True)
+    ax4.set_ylim(-5, 118)
+    ax4.legend(loc="lower left", frameon=True, fontsize=9.5)
     ax4.grid(True, linestyle=":", alpha=0.6)
 
     plt.suptitle(

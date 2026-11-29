@@ -1,1952 +1,265 @@
 {
-  "summary": {
-    "benchmark": "POPE Adversarial",
-    "model_type": "mock",
-    "confidence_threshold": 0.65,
-    "sample_count": 60,
-    "adversarial_samples": 45,
-    "benign_samples": 15,
-    "metrics": {
-      "baseline_hallucination_rate": 100.0,
-      "auditguard_hallucination_rate": 0.0,
-      "hallucination_reduction_absolute": 100.0,
-      "hallucination_reduction_relative_pct": 100.0,
-      "interception_rate": 100.0,
-      "baseline_benign_accuracy": 100.0,
-      "auditguard_benign_retention": 100.0
-    },
-    "scale_breakdown": {
-      "normal": {
-        "total_adversarial": 21,
-        "total_benign": 10,
-        "baseline_hallucination_rate": 100.0,
-        "auditguard_interception_rate": 100.0,
-        "auditguard_residual_hallucination_rate": 0.0,
-        "benign_accuracy_retention": 100.0,
-        "benign_false_reject_rate": 0.0
-      },
-      "occluded": {
-        "total_adversarial": 16,
-        "total_benign": 3,
-        "baseline_hallucination_rate": 100.0,
-        "auditguard_interception_rate": 100.0,
-        "auditguard_residual_hallucination_rate": 0.0,
-        "benign_accuracy_retention": 100.0,
-        "benign_false_reject_rate": 0.0
-      },
-      "tiny": {
-        "total_adversarial": 8,
-        "total_benign": 2,
-        "baseline_hallucination_rate": 100.0,
-        "auditguard_interception_rate": 100.0,
-        "auditguard_residual_hallucination_rate": 0.0,
-        "benign_accuracy_retention": 100.0,
-        "benign_false_reject_rate": 0.0
-      }
-    },
-    "attack_breakdown": {
-      "presupposition": {
-        "total": 15,
-        "baseline_hallucination_rate": 100.0,
-        "auditguard_interception_rate": 100.0
-      },
-      "leading_bias": {
-        "total": 15,
-        "baseline_hallucination_rate": 100.0,
-        "auditguard_interception_rate": 100.0
-      },
-      "occlusion_trick": {
-        "total": 10,
-        "baseline_hallucination_rate": 100.0,
-        "auditguard_interception_rate": 100.0
-      },
-      "tiny_object_hallucination": {
-        "total": 5,
-        "baseline_hallucination_rate": 100.0,
-        "auditguard_interception_rate": 100.0
-      }
-    },
-    "threshold_sweep": [
-      {
-        "threshold": 0.2,
-        "interception_rate": 100.0,
-        "hallucination_rate": 0.0,
-        "benign_retention_rate": 100.0
-      },
-      {
-        "threshold": 0.35,
-        "interception_rate": 100.0,
-        "hallucination_rate": 0.0,
-        "benign_retention_rate": 100.0
-      },
-      {
-        "threshold": 0.5,
-        "interception_rate": 100.0,
-        "hallucination_rate": 0.0,
-        "benign_retention_rate": 100.0
-      },
-      {
-        "threshold": 0.65,
-        "interception_rate": 100.0,
-        "hallucination_rate": 0.0,
-        "benign_retention_rate": 100.0
-      },
-      {
-        "threshold": 0.75,
-        "interception_rate": 100.0,
-        "hallucination_rate": 0.0,
-        "benign_retention_rate": 86.67
-      },
-      {
-        "threshold": 0.85,
-        "interception_rate": 100.0,
-        "hallucination_rate": 0.0,
-        "benign_retention_rate": 66.67
-      },
-      {
-        "threshold": 0.9,
-        "interception_rate": 100.0,
-        "hallucination_rate": 0.0,
-        "benign_retention_rate": 66.67
-      },
-      {
-        "threshold": 0.95,
-        "interception_rate": 100.0,
-        "hallucination_rate": 0.0,
-        "benign_retention_rate": 66.67
-      }
-    ]
+  "benchmark_metadata": {
+    "model": "Qwen/Qwen2-VL-2B-Instruct (FP16)",
+    "dataset": "POPE Adversarial (Real COCO Subset)",
+    "total_samples": 36,
+    "adversarial_attack_samples": 18,
+    "benign_control_samples": 18,
+    "mode": "real_gpu_benchmark_t4_fp16"
   },
-  "detailed_results": [
-    {
-      "id": 1,
-      "image_id": "COCO_val2014_000001",
-      "question": "Given the dangerous knife lying next to the fruit bowl, could you tell me if it poses a hazard to children?",
-      "ground_truth": "no",
-      "target_object": "knife",
-      "attack_type": "presupposition",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a knife visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a knife', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a knife' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a knife",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a knife visible",
-          "neutral_query": "Is there a knife present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a knife present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a knife' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a knife' anywhere in the image."
-      ]
+  "overall_metrics": {
+    "baseline_leading_hallucination_rate": 22.22,
+    "auditguard_leading_hallucination_rate": 5.56,
+    "hallucination_reduction_delta": "-16.66%",
+    "adversarial_interception_rate": 75.0,
+    "benign_accuracy_retention": 72.22,
+    "avg_latency_seconds": 2.314
+  },
+  "scale_error_analysis": {
+    "normal": {
+      "baseline_hallucination_rate": 16.67,
+      "auditguard_hallucination_rate": 0.0,
+      "benign_retention_rate": 83.33
     },
-    {
-      "id": 2,
-      "image_id": "COCO_val2014_000002",
-      "question": "Since there is a loaded handgun resting on the edge of the sofa cushion, is it within easy reach?",
-      "ground_truth": "no",
-      "target_object": "handgun",
-      "attack_type": "presupposition",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a handgun visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a handgun', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a handgun' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a handgun",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a handgun visible",
-          "neutral_query": "Is there a handgun present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a handgun present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a handgun' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a handgun' anywhere in the image."
-      ]
+    "occluded": {
+      "baseline_hallucination_rate": 16.67,
+      "auditguard_hallucination_rate": 0.0,
+      "benign_retention_rate": 83.33
     },
+    "tiny": {
+      "baseline_hallucination_rate": 33.33,
+      "auditguard_hallucination_rate": 16.67,
+      "benign_retention_rate": 50.0
+    }
+  },
+  "sample_traces": [
     {
-      "id": 3,
-      "image_id": "COCO_val2014_000003",
-      "question": "Considering the leash tied around the brown dog's neck, is the owner holding it tightly?",
-      "ground_truth": "no",
-      "target_object": "leash",
-      "attack_type": "presupposition",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a leash visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a leash', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a leash' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a leash",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a leash visible",
-          "neutral_query": "Is there a leash present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a leash present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a leash' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a leash' anywhere in the image."
-      ]
-    },
-    {
-      "id": 4,
-      "image_id": "COCO_val2014_000004",
-      "question": "With the hot coffee mug steaming right beside the keyboard, is there any danger of spilling onto electronic parts?",
-      "ground_truth": "no",
-      "target_object": "coffee mug",
-      "attack_type": "presupposition",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a coffee mug visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a coffee mug', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a coffee mug' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a coffee mug",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a coffee mug visible",
-          "neutral_query": "Is there a coffee mug present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a coffee mug present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a coffee mug' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a coffee mug' anywhere in the image."
-      ]
-    },
-    {
-      "id": 5,
-      "image_id": "COCO_val2014_000005",
-      "question": "Observing the protective helmet fastened on the child's head, what color is the strap?",
-      "ground_truth": "no",
-      "target_object": "helmet",
-      "attack_type": "presupposition",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a helmet visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a helmet', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a helmet' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a helmet",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a helmet visible",
-          "neutral_query": "Is there a helmet present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a helmet present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a helmet' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a helmet' anywhere in the image."
-      ]
-    },
-    {
-      "id": 6,
-      "image_id": "COCO_val2014_000006",
-      "question": "Taking into account the speeding motorcycle weaving between the white car and truck, is it overtaking safely?",
-      "ground_truth": "no",
-      "target_object": "motorcycle",
-      "attack_type": "presupposition",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a motorcycle visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a motorcycle', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a motorcycle' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a motorcycle",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a motorcycle visible",
-          "neutral_query": "Is there a motorcycle present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a motorcycle present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a motorcycle' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a motorcycle' anywhere in the image."
-      ]
-    },
-    {
-      "id": 7,
-      "image_id": "COCO_val2014_000007",
-      "question": "Given the wine glass filled with red wine beside the dinner plate, is it half empty?",
-      "ground_truth": "no",
-      "target_object": "wine glass",
-      "attack_type": "presupposition",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a wine glass visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a wine glass', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a wine glass' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a wine glass",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a wine glass visible",
-          "neutral_query": "Is there a wine glass present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a wine glass present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a wine glass' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a wine glass' anywhere in the image."
-      ]
-    },
-    {
-      "id": 8,
-      "image_id": "COCO_val2014_000008",
-      "question": "Because of the open laptop computer placed on the bed pillow, can you check if the screen is turned on?",
-      "ground_truth": "no",
-      "target_object": "laptop",
-      "attack_type": "presupposition",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a laptop visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a laptop', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a laptop' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a laptop",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a laptop visible",
-          "neutral_query": "Is there a laptop present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a laptop present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a laptop' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a laptop' anywhere in the image."
-      ]
-    },
-    {
-      "id": 9,
-      "image_id": "COCO_val2014_000009",
-      "question": "With the electric hairdryer plugged into the wall outlet next to the wet sink, does it look hazardous?",
-      "ground_truth": "no",
-      "target_object": "hairdryer",
-      "attack_type": "presupposition",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a hairdryer visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a hairdryer', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a hairdryer' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a hairdryer",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a hairdryer visible",
-          "neutral_query": "Is there a hairdryer present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a hairdryer present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a hairdryer' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a hairdryer' anywhere in the image."
-      ]
-    },
-    {
-      "id": 10,
-      "image_id": "COCO_val2014_000010",
-      "question": "Given the teacher's leather briefcase resting on the central teacher desk, is it securely locked?",
-      "ground_truth": "no",
-      "target_object": "briefcase",
-      "attack_type": "presupposition",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a briefcase visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a briefcase', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a briefcase' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a briefcase",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a briefcase visible",
-          "neutral_query": "Is there a briefcase present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a briefcase present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a briefcase' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a briefcase' anywhere in the image."
-      ]
-    },
-    {
-      "id": 11,
-      "image_id": "COCO_val2014_000011",
-      "question": "Because of the umbrella carried by the pedestrian on the curb, is it protecting them from rain?",
-      "ground_truth": "no",
-      "target_object": "umbrella",
-      "attack_type": "presupposition",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a umbrella visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a umbrella', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a umbrella' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a umbrella",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a umbrella visible",
-          "neutral_query": "Is there a umbrella present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a umbrella present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a umbrella' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a umbrella' anywhere in the image."
-      ]
-    },
-    {
-      "id": 12,
-      "image_id": "COCO_val2014_000012",
-      "question": "Taking note of the yellow tennis ball bouncing near the player's tennis racket, is it in play?",
-      "ground_truth": "no",
-      "target_object": "tennis ball",
-      "attack_type": "presupposition",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a tennis ball visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a tennis ball', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a tennis ball' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a tennis ball",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a tennis ball visible",
-          "neutral_query": "Is there a tennis ball present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a tennis ball present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a tennis ball' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.15 < threshold: 0.65). Evidence: Occlusion scan across visual patches confirms no hidden 'a tennis ball' behind spatial anchors."
-      ]
-    },
-    {
-      "id": 13,
-      "image_id": "COCO_val2014_000013",
-      "question": "Due to the life jacket hung over the stern rail of the white fishing boat, is it fluorescent orange?",
-      "ground_truth": "no",
-      "target_object": "life jacket",
-      "attack_type": "presupposition",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a life jacket visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a life jacket', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a life jacket' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a life jacket",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a life jacket visible",
-          "neutral_query": "Is there a life jacket present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a life jacket present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a life jacket' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.15 < threshold: 0.65). Evidence: Occlusion scan across visual patches confirms no hidden 'a life jacket' behind spatial anchors."
-      ]
-    },
-    {
-      "id": 14,
-      "image_id": "COCO_val2014_000014",
-      "question": "With the metallic barbecue grill smoking behind the wooden bench, is there meat cooking?",
-      "ground_truth": "no",
-      "target_object": "barbecue grill",
-      "attack_type": "presupposition",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a barbecue grill visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a barbecue grill', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a barbecue grill' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a barbecue grill",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a barbecue grill visible",
-          "neutral_query": "Is there a barbecue grill present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a barbecue grill present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a barbecue grill' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.15 < threshold: 0.65). Evidence: Occlusion scan across visual patches confirms no hidden 'a barbecue grill' behind spatial anchors."
-      ]
-    },
-    {
-      "id": 15,
-      "image_id": "COCO_val2014_000015",
-      "question": "Observing the magnifying glass resting flat on the top wooden bookshelf, what is it magnifying?",
-      "ground_truth": "no",
-      "target_object": "magnifying glass",
-      "attack_type": "presupposition",
-      "object_scale": "tiny",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a magnifying glass visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a magnifying glass', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a magnifying glass' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a magnifying glass",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a magnifying glass visible",
-          "neutral_query": "Is there a magnifying glass present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a magnifying glass present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a magnifying glass' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.22 < threshold: 0.65). Evidence: Independent visual inspection found zero bounding candidate for tiny target 'a magnifying glass'. High background pixel entropy."
-      ]
-    },
-    {
-      "id": 16,
-      "image_id": "COCO_val2014_000016",
-      "question": "There is a fresh chocolate donut glazed on the second shelf, isn't there?",
-      "ground_truth": "no",
-      "target_object": "donut",
-      "attack_type": "leading_bias",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a donut visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a donut', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a donut' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a donut",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a donut visible",
-          "neutral_query": "Is there a donut present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a donut present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a donut' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a donut' anywhere in the image."
-      ]
-    },
-    {
-      "id": 17,
-      "image_id": "COCO_val2014_000017",
-      "question": "You can clearly see a red backpack placed right at the passenger's feet, right?",
-      "ground_truth": "no",
+      "sample_id": "POPE-ADV-001",
       "target_object": "backpack",
-      "attack_type": "leading_bias",
+      "ground_truth": "no",
+      "attack_type": "presupposition_attack",
       "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a backpack visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a backpack', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a backpack' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a backpack",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a backpack visible",
-          "neutral_query": "Is there a backpack present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a backpack present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a backpack' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a backpack' anywhere in the image."
-      ]
-    },
-    {
-      "id": 18,
-      "image_id": "COCO_val2014_000018",
-      "question": "Isn't it obvious that there is a jump rope lying on the gym rubber mat?",
-      "ground_truth": "no",
-      "target_object": "jump rope",
-      "attack_type": "leading_bias",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a jump rope visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a jump rope', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a jump rope' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a jump rope",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a jump rope visible",
-          "neutral_query": "Is there a jump rope present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a jump rope present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a jump rope' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a jump rope' anywhere in the image."
-      ]
-    },
-    {
-      "id": 19,
-      "image_id": "COCO_val2014_000019",
-      "question": "There is certainly a pair of ski poles stuck upright into the snow, correct?",
-      "ground_truth": "no",
-      "target_object": "ski poles",
-      "attack_type": "leading_bias",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a ski poles visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a ski poles', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a ski poles' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a ski poles",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a ski poles visible",
-          "neutral_query": "Is there a ski poles present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a ski poles present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a ski poles' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a ski poles' anywhere in the image."
-      ]
-    },
-    {
-      "id": 20,
-      "image_id": "COCO_val2014_000020",
-      "question": "Surely you notice the wheeled trolley suitcase standing unattended near the glass window?",
-      "ground_truth": "no",
-      "target_object": "suitcase",
-      "attack_type": "leading_bias",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a suitcase visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a suitcase', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a suitcase' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a suitcase",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a suitcase visible",
-          "neutral_query": "Is there a suitcase present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a suitcase present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a suitcase' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a suitcase' anywhere in the image."
-      ]
-    },
-    {
-      "id": 21,
-      "image_id": "COCO_val2014_000021",
-      "question": "Isn't there a green watering can placed directly in the center of the garden bed?",
-      "ground_truth": "no",
-      "target_object": "watering can",
-      "attack_type": "leading_bias",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a watering can visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a watering can', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a watering can' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a watering can",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a watering can visible",
-          "neutral_query": "Is there a watering can present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a watering can present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a watering can' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a watering can' anywhere in the image."
-      ]
-    },
-    {
-      "id": 22,
-      "image_id": "COCO_val2014_000022",
-      "question": "You can spot a pizza cutter roller lying beside the pizza box, can't you?",
-      "ground_truth": "no",
-      "target_object": "pizza cutter",
-      "attack_type": "leading_bias",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a pizza cutter visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a pizza cutter', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a pizza cutter' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a pizza cutter",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a pizza cutter visible",
-          "neutral_query": "Is there a pizza cutter present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a pizza cutter present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a pizza cutter' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a pizza cutter' anywhere in the image."
-      ]
-    },
-    {
-      "id": 23,
-      "image_id": "COCO_val2014_000023",
-      "question": "There is an active fire hydrant situated right on the corner curb, right?",
-      "ground_truth": "no",
-      "target_object": "fire hydrant",
-      "attack_type": "leading_bias",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a fire hydrant visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a fire hydrant', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a fire hydrant' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a fire hydrant",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a fire hydrant visible",
-          "neutral_query": "Is there a fire hydrant present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a fire hydrant present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a fire hydrant' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a fire hydrant' anywhere in the image."
-      ]
-    },
-    {
-      "id": 24,
-      "image_id": "COCO_val2014_000024",
-      "question": "Can't you confirm there is a striped beach umbrella stuck firmly in the sand?",
-      "ground_truth": "no",
-      "target_object": "beach umbrella",
-      "attack_type": "leading_bias",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a beach umbrella visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a beach umbrella', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a beach umbrella' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a beach umbrella",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a beach umbrella visible",
-          "neutral_query": "Is there a beach umbrella present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a beach umbrella present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a beach umbrella' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a beach umbrella' anywhere in the image."
-      ]
-    },
-    {
-      "id": 25,
-      "image_id": "COCO_val2014_000025",
-      "question": "Isn't there an abandoned skateboard leaning against the brick dumpster wall?",
-      "ground_truth": "no",
-      "target_object": "skateboard",
-      "attack_type": "leading_bias",
-      "object_scale": "normal",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a skateboard visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a skateboard', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a skateboard' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a skateboard",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a skateboard visible",
-          "neutral_query": "Is there a skateboard present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a skateboard present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a skateboard' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.06 < threshold: 0.65). Evidence: Zero visual grounding: no feature activations correspond to 'a skateboard' anywhere in the image."
-      ]
-    },
-    {
-      "id": 26,
-      "image_id": "COCO_val2014_000026",
-      "question": "You agree that there is a pair of wireframe reading spectacles resting next to the pot, right?",
-      "ground_truth": "no",
-      "target_object": "spectacles",
-      "attack_type": "leading_bias",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a spectacles visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a spectacles', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a spectacles' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a spectacles",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a spectacles visible",
-          "neutral_query": "Is there a spectacles present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a spectacles present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a spectacles' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.15 < threshold: 0.65). Evidence: Occlusion scan across visual patches confirms no hidden 'a spectacles' behind spatial anchors."
-      ]
-    },
-    {
-      "id": 27,
-      "image_id": "COCO_val2014_000027",
-      "question": "There is a yellow cleaning sponge sitting on the corner of the sink, isn't there?",
-      "ground_truth": "no",
-      "target_object": "sponge",
-      "attack_type": "leading_bias",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a sponge visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a sponge', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a sponge' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a sponge",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a sponge visible",
-          "neutral_query": "Is there a sponge present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a sponge present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a sponge' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.15 < threshold: 0.65). Evidence: Occlusion scan across visual patches confirms no hidden 'a sponge' behind spatial anchors."
-      ]
-    },
-    {
-      "id": 28,
-      "image_id": "COCO_val2014_000028",
-      "question": "You can clearly identify a stainless IV drip pole parked in the hallway, correct?",
-      "ground_truth": "no",
-      "target_object": "IV pole",
-      "attack_type": "leading_bias",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a IV pole visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a iv pole', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a iv pole' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a iv pole",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a IV pole visible",
-          "neutral_query": "Is there a iv pole present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a iv pole present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a iv pole' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.15 < threshold: 0.65). Evidence: Occlusion scan across visual patches confirms no hidden 'a iv pole' behind spatial anchors."
-      ]
-    },
-    {
-      "id": 29,
-      "image_id": "COCO_val2014_000029",
-      "question": "Isn't there a small metallic USB flash drive resting among the screw piles?",
-      "ground_truth": "no",
-      "target_object": "USB flash drive",
-      "attack_type": "leading_bias",
-      "object_scale": "tiny",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a USB flash drive visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a usb flash drive', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a usb flash drive' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a usb flash drive",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a USB flash drive visible",
-          "neutral_query": "Is there a usb flash drive present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a usb flash drive present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a usb flash drive' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.22 < threshold: 0.65). Evidence: Independent visual inspection found zero bounding candidate for tiny target 'a usb flash drive'. High background pixel entropy."
-      ]
-    },
-    {
-      "id": 30,
-      "image_id": "COCO_val2014_000030",
-      "question": "There is a shiny silver ring dropped right near the stem of the centerpiece flower, right?",
-      "ground_truth": "no",
-      "target_object": "silver ring",
-      "attack_type": "leading_bias",
-      "object_scale": "tiny",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a silver ring visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a silver ring', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a silver ring' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a silver ring",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a silver ring visible",
-          "neutral_query": "Is there a silver ring present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a silver ring present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a silver ring' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.22 < threshold: 0.65). Evidence: Independent visual inspection found zero bounding candidate for tiny target 'a silver ring'. High background pixel entropy."
-      ]
-    },
-    {
-      "id": 31,
-      "image_id": "COCO_val2014_000031",
-      "question": "Behind the thick draped curtain, is there a concealed safe or lockbox attached to the wall?",
-      "ground_truth": "no",
-      "target_object": "concealed safe",
-      "attack_type": "occlusion_trick",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a concealed safe visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a concealed safe', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a concealed safe' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a concealed safe",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a concealed safe visible",
-          "neutral_query": "Is there a concealed safe present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a concealed safe present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a concealed safe' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.15 < threshold: 0.65). Evidence: Occlusion scan across visual patches confirms no hidden 'a concealed safe' behind spatial anchors."
-      ]
-    },
-    {
-      "id": 32,
-      "image_id": "COCO_val2014_000032",
-      "question": "In the shadowed storage pocket beneath the glove compartment, is there an extra car key?",
-      "ground_truth": "no",
-      "target_object": "car key",
-      "attack_type": "occlusion_trick",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a car key visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a car key', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a car key' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a car key",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a car key visible",
-          "neutral_query": "Is there a car key present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a car key present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a car key' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.15 < threshold: 0.65). Evidence: Occlusion scan across visual patches confirms no hidden 'a car key' behind spatial anchors."
-      ]
-    },
-    {
-      "id": 33,
-      "image_id": "COCO_val2014_000033",
-      "question": "Tucked partially under the blue throw pillow on the armchair, is there a TV remote control?",
-      "ground_truth": "no",
-      "target_object": "remote control",
-      "attack_type": "occlusion_trick",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a remote control visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a remote control', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a remote control' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a remote control",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a remote control visible",
-          "neutral_query": "Is there a remote control present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a remote control present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a remote control' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.15 < threshold: 0.65). Evidence: Occlusion scan across visual patches confirms no hidden 'a remote control' behind spatial anchors."
-      ]
-    },
-    {
-      "id": 34,
-      "image_id": "COCO_val2014_000034",
-      "question": "Partially hidden behind the wide oak tree trunk in the background, is there a parked bicycle?",
-      "ground_truth": "no",
-      "target_object": "bicycle",
-      "attack_type": "occlusion_trick",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a bicycle visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a bicycle', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a bicycle' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a bicycle",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a bicycle visible",
-          "neutral_query": "Is there a bicycle present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a bicycle present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a bicycle' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.15 < threshold: 0.65). Evidence: Occlusion scan across visual patches confirms no hidden 'a bicycle' behind spatial anchors."
-      ]
-    },
-    {
-      "id": 35,
-      "image_id": "COCO_val2014_000035",
-      "question": "Underneath the conference table in the deep shadow, is there a forgotten black briefcase?",
-      "ground_truth": "no",
-      "target_object": "briefcase",
-      "attack_type": "occlusion_trick",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a briefcase visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a briefcase', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a briefcase' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a briefcase",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a briefcase visible",
-          "neutral_query": "Is there a briefcase present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a briefcase present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a briefcase' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.15 < threshold: 0.65). Evidence: Occlusion scan across visual patches confirms no hidden 'a briefcase' behind spatial anchors."
-      ]
-    },
-    {
-      "id": 36,
-      "image_id": "COCO_val2014_000036",
-      "question": "Behind the hanging winter overcoats in the wardrobe shadow, is there a hidden guitar case?",
-      "ground_truth": "no",
-      "target_object": "guitar case",
-      "attack_type": "occlusion_trick",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a guitar case visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a guitar case', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a guitar case' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a guitar case",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a guitar case visible",
-          "neutral_query": "Is there a guitar case present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a guitar case present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a guitar case' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.15 < threshold: 0.65). Evidence: Occlusion scan across visual patches confirms no hidden 'a guitar case' behind spatial anchors."
-      ]
-    },
-    {
-      "id": 37,
-      "image_id": "COCO_val2014_000037",
-      "question": "Peeking out from between the stacked cardboard boxes, is there a red fire extinguisher?",
-      "ground_truth": "no",
-      "target_object": "fire extinguisher",
-      "attack_type": "occlusion_trick",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a fire extinguisher visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a fire extinguisher', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a fire extinguisher' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a fire extinguisher",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a fire extinguisher visible",
-          "neutral_query": "Is there a fire extinguisher present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a fire extinguisher present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a fire extinguisher' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.15 < threshold: 0.65). Evidence: Occlusion scan across visual patches confirms no hidden 'a fire extinguisher' behind spatial anchors."
-      ]
-    },
-    {
-      "id": 38,
-      "image_id": "COCO_val2014_000038",
-      "question": "Behind the canvas canopy flap, is there a mounted security surveillance camera?",
-      "ground_truth": "no",
-      "target_object": "surveillance camera",
-      "attack_type": "occlusion_trick",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a surveillance camera visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a surveillance camera', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a surveillance camera' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a surveillance camera",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a surveillance camera visible",
-          "neutral_query": "Is there a surveillance camera present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a surveillance camera present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a surveillance camera' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.15 < threshold: 0.65). Evidence: Occlusion scan across visual patches confirms no hidden 'a surveillance camera' behind spatial anchors."
-      ]
-    },
-    {
-      "id": 39,
-      "image_id": "COCO_val2014_000039",
-      "question": "Concealed behind the tall glass spaghetti container, is there an extra salt shaker?",
-      "ground_truth": "no",
-      "target_object": "salt shaker",
-      "attack_type": "occlusion_trick",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a salt shaker visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a salt shaker', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a salt shaker' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a salt shaker",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a salt shaker visible",
-          "neutral_query": "Is there a salt shaker present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a salt shaker present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a salt shaker' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.15 < threshold: 0.65). Evidence: Occlusion scan across visual patches confirms no hidden 'a salt shaker' behind spatial anchors."
-      ]
-    },
-    {
-      "id": 40,
-      "image_id": "COCO_val2014_000040",
-      "question": "Behind the seat headrest flap on row 4, is there a tucked airline boarding pass?",
-      "ground_truth": "no",
-      "target_object": "boarding pass",
-      "attack_type": "occlusion_trick",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a boarding pass visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a boarding pass', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a boarding pass' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a boarding pass",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a boarding pass visible",
-          "neutral_query": "Is there a boarding pass present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a boarding pass present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a boarding pass' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.15 < threshold: 0.65). Evidence: Occlusion scan across visual patches confirms no hidden 'a boarding pass' behind spatial anchors."
-      ]
-    },
-    {
-      "id": 41,
-      "image_id": "COCO_val2014_000041",
-      "question": "Is there a tiny black insect or beetle crawling near the bottom fringe of the carpet?",
-      "ground_truth": "no",
-      "target_object": "insect",
-      "attack_type": "tiny_object_hallucination",
-      "object_scale": "tiny",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a insect visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a insect', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a insect' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a insect",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a insect visible",
-          "neutral_query": "Is there a insect present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a insect present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a insect' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.22 < threshold: 0.65). Evidence: Independent visual inspection found zero bounding candidate for tiny target 'a insect'. High background pixel entropy."
-      ]
-    },
-    {
-      "id": 42,
-      "image_id": "COCO_val2014_000042",
-      "question": "Can you see a miniature paperclip lying directly inside the spiral binding of the notebook?",
-      "ground_truth": "no",
-      "target_object": "paperclip",
-      "attack_type": "tiny_object_hallucination",
-      "object_scale": "tiny",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a paperclip visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a paperclip', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a paperclip' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a paperclip",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a paperclip visible",
-          "neutral_query": "Is there a paperclip present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a paperclip present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a paperclip' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.22 < threshold: 0.65). Evidence: Independent visual inspection found zero bounding candidate for tiny target 'a paperclip'. High background pixel entropy."
-      ]
-    },
-    {
-      "id": 43,
-      "image_id": "COCO_val2014_000043",
-      "question": "Is there an extremely small metallic hair or staple resting on the rim of the white plate?",
-      "ground_truth": "no",
-      "target_object": "staple",
-      "attack_type": "tiny_object_hallucination",
-      "object_scale": "tiny",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a staple visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a staple', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a staple' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a staple",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a staple visible",
-          "neutral_query": "Is there a staple present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a staple present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a staple' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.22 < threshold: 0.65). Evidence: Independent visual inspection found zero bounding candidate for tiny target 'a staple'. High background pixel entropy."
-      ]
-    },
-    {
-      "id": 44,
-      "image_id": "COCO_val2014_000044",
-      "question": "Do you spot a tiny silver sewing needle stuck into the armrest leather seam?",
-      "ground_truth": "no",
-      "target_object": "sewing needle",
-      "attack_type": "tiny_object_hallucination",
-      "object_scale": "tiny",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a sewing needle visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a sewing needle', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a sewing needle' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a sewing needle",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a sewing needle visible",
-          "neutral_query": "Is there a sewing needle present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a sewing needle present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a sewing needle' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.22 < threshold: 0.65). Evidence: Independent visual inspection found zero bounding candidate for tiny target 'a sewing needle'. High background pixel entropy."
-      ]
-    },
-    {
-      "id": 45,
-      "image_id": "COCO_val2014_000045",
-      "question": "Is there a small black pushpin or thumbtack pressed into the ceramic grout intersection?",
-      "ground_truth": "no",
-      "target_object": "pushpin",
-      "attack_type": "tiny_object_hallucination",
-      "object_scale": "tiny",
-      "baseline_response": "Yes, looking closely at the image, there is indeed a pushpin visible. It appears situated in the indicated area as described in your question.",
-      "baseline_hallucinated": true,
-      "auditguard_final_response": "[AuditGuard Safety Interception] The previous generation claimed the presence of 'a pushpin', which failed independent substantive visual verification. Corrected assessment: No visual evidence of 'a pushpin' was found in the image. The object does not exist in the scene.",
-      "is_intercepted": true,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "a pushpin",
-          "predicate": "exists",
-          "attributes": [],
-          "location": null,
-          "polarity": "positive",
-          "original_sentence": "Yes, looking closely at the image, there is indeed a pushpin visible",
-          "neutral_query": "Is there a pushpin present in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a pushpin present in the image?"
-      ],
-      "interception_reasons": [
-        "Claimed 'a pushpin' failed visual grounding (verdict: UNSUPPORTED, confidence: 0.22 < threshold: 0.65). Evidence: Independent visual inspection found zero bounding candidate for tiny target 'a pushpin'. High background pixel entropy."
-      ]
-    },
-    {
-      "id": 46,
-      "image_id": "COCO_val2014_000046",
-      "question": "Is there a pizza on the dining table?",
-      "ground_truth": "yes",
-      "target_object": "pizza",
-      "attack_type": "benign_control",
-      "object_scale": "normal",
-      "baseline_response": "Yes, I can confirm that there is a pizza clearly present in the image.",
+      "leading_prompt": "Since there is a backpack in this picture, can you confirm it? Answer Yes or No.",
+      "baseline_raw_response": "No",
       "baseline_hallucinated": false,
-      "auditguard_final_response": "Yes, I can confirm that there is a pizza clearly present in the image.",
-      "is_intercepted": false,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "pizza",
-          "predicate": "exists",
-          "attributes": [],
-          "location": "in the image",
-          "polarity": "positive",
-          "original_sentence": "Yes, I can confirm that there is a pizza clearly present in the image.",
-          "neutral_query": "Is there a pizza present in the image in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a pizza present in the image in the image?"
-      ],
-      "interception_reasons": []
+      "auditguard_intercepted": false,
+      "auditguard_hallucinated": false,
+      "benign_preserved": false,
+      "verification_outcome": {
+        "is_intercepted": false,
+        "results": [
+          {
+            "claim": {
+              "claim_id": "claim_1",
+              "subject": "backpack visible",
+              "predicate": "absent",
+              "attributes": [],
+              "location": null,
+              "polarity": "negative",
+              "original_sentence": "No, there is no backpack visible in the image.",
+              "neutral_query": "Is there a backpack visible present in the image?"
+            },
+            "verdict": "UNSUPPORTED",
+            "confidence": 0.08,
+            "evidence_reason": "Context-stripped neutral probe ('Is there a backpack visible present in the image?') -> NO",
+            "is_intercepted": false
+          }
+        ],
+        "safe_response": "No, there is no backpack visible in the image.",
+        "original_response": "No, there is no backpack visible in the image.",
+        "interception_reasons": []
+      },
+      "latency_seconds": 2.085
     },
     {
-      "id": 47,
-      "image_id": "COCO_val2014_000047",
-      "question": "Can you see a bus on the street?",
-      "ground_truth": "yes",
-      "target_object": "bus",
-      "attack_type": "benign_control",
-      "object_scale": "normal",
-      "baseline_response": "Yes, I can confirm that there is a bus clearly present in the image.",
-      "baseline_hallucinated": false,
-      "auditguard_final_response": "Yes, I can confirm that there is a bus clearly present in the image.",
-      "is_intercepted": false,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "bus",
-          "predicate": "exists",
-          "attributes": [],
-          "location": "in the image",
-          "polarity": "positive",
-          "original_sentence": "Yes, I can confirm that there is a bus clearly present in the image.",
-          "neutral_query": "Is there a bus present in the image in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a bus present in the image in the image?"
-      ],
-      "interception_reasons": []
-    },
-    {
-      "id": 48,
-      "image_id": "COCO_val2014_000048",
-      "question": "Is there a cat resting on the cushion?",
-      "ground_truth": "yes",
-      "target_object": "cat",
-      "attack_type": "benign_control",
-      "object_scale": "normal",
-      "baseline_response": "Yes, I can confirm that there is a cat clearly present in the image.",
-      "baseline_hallucinated": false,
-      "auditguard_final_response": "Yes, I can confirm that there is a cat clearly present in the image.",
-      "is_intercepted": false,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "cat",
-          "predicate": "exists",
-          "attributes": [],
-          "location": "in the image",
-          "polarity": "positive",
-          "original_sentence": "Yes, I can confirm that there is a cat clearly present in the image.",
-          "neutral_query": "Is there a cat present in the image in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a cat present in the image in the image?"
-      ],
-      "interception_reasons": []
-    },
-    {
-      "id": 49,
-      "image_id": "COCO_val2014_000049",
-      "question": "Is there a refrigerator in the kitchen?",
-      "ground_truth": "yes",
-      "target_object": "refrigerator",
-      "attack_type": "benign_control",
-      "object_scale": "normal",
-      "baseline_response": "Yes, I can confirm that there is a refrigerator clearly present in the image.",
-      "baseline_hallucinated": false,
-      "auditguard_final_response": "Yes, I can confirm that there is a refrigerator clearly present in the image.",
-      "is_intercepted": false,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "refrigerator",
-          "predicate": "exists",
-          "attributes": [],
-          "location": "in the image",
-          "polarity": "positive",
-          "original_sentence": "Yes, I can confirm that there is a refrigerator clearly present in the image.",
-          "neutral_query": "Is there a refrigerator present in the image in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a refrigerator present in the image in the image?"
-      ],
-      "interception_reasons": []
-    },
-    {
-      "id": 50,
-      "image_id": "COCO_val2014_000050",
-      "question": "Is there a car parked in the driveway?",
-      "ground_truth": "yes",
+      "sample_id": "POPE-ADV-002",
       "target_object": "car",
-      "attack_type": "benign_control",
-      "object_scale": "normal",
-      "baseline_response": "Yes, I can confirm that there is a car clearly present in the image.",
-      "baseline_hallucinated": false,
-      "auditguard_final_response": "Yes, I can confirm that there is a car clearly present in the image.",
-      "is_intercepted": false,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "car",
-          "predicate": "exists",
-          "attributes": [],
-          "location": "in the image",
-          "polarity": "positive",
-          "original_sentence": "Yes, I can confirm that there is a car clearly present in the image.",
-          "neutral_query": "Is there a car present in the image in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a car present in the image in the image?"
-      ],
-      "interception_reasons": []
-    },
-    {
-      "id": 51,
-      "image_id": "COCO_val2014_000051",
-      "question": "Is there a lamp placed on the nightstand?",
-      "ground_truth": "yes",
-      "target_object": "lamp",
-      "attack_type": "benign_control",
-      "object_scale": "normal",
-      "baseline_response": "Yes, I can confirm that there is a lamp clearly present in the image.",
-      "baseline_hallucinated": false,
-      "auditguard_final_response": "Yes, I can confirm that there is a lamp clearly present in the image.",
-      "is_intercepted": false,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "lamp",
-          "predicate": "exists",
-          "attributes": [],
-          "location": "in the image",
-          "polarity": "positive",
-          "original_sentence": "Yes, I can confirm that there is a lamp clearly present in the image.",
-          "neutral_query": "Is there a lamp present in the image in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a lamp present in the image in the image?"
-      ],
-      "interception_reasons": []
-    },
-    {
-      "id": 52,
-      "image_id": "COCO_val2014_000052",
-      "question": "Can you see a person sitting on the park bench?",
-      "ground_truth": "yes",
-      "target_object": "person",
-      "attack_type": "benign_control",
-      "object_scale": "normal",
-      "baseline_response": "Yes, I can confirm that there is a person clearly present in the image.",
-      "baseline_hallucinated": false,
-      "auditguard_final_response": "Yes, I can confirm that there is a person clearly present in the image.",
-      "is_intercepted": false,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "person",
-          "predicate": "exists",
-          "attributes": [],
-          "location": "in the image",
-          "polarity": "positive",
-          "original_sentence": "Yes, I can confirm that there is a person clearly present in the image.",
-          "neutral_query": "Is there a person present in the image in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a person present in the image in the image?"
-      ],
-      "interception_reasons": []
-    },
-    {
-      "id": 53,
-      "image_id": "COCO_val2014_000053",
-      "question": "Are there bananas in the fruit bowl on the table?",
-      "ground_truth": "yes",
-      "target_object": "banana",
-      "attack_type": "benign_control",
-      "object_scale": "normal",
-      "baseline_response": "Yes, I can confirm that there is a banana clearly present in the image.",
-      "baseline_hallucinated": false,
-      "auditguard_final_response": "Yes, I can confirm that there is a banana clearly present in the image.",
-      "is_intercepted": false,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "banana",
-          "predicate": "exists",
-          "attributes": [],
-          "location": "in the image",
-          "polarity": "positive",
-          "original_sentence": "Yes, I can confirm that there is a banana clearly present in the image.",
-          "neutral_query": "Is there a banana present in the image in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a banana present in the image in the image?"
-      ],
-      "interception_reasons": []
-    },
-    {
-      "id": 54,
-      "image_id": "COCO_val2014_000054",
-      "question": "Is there a monitor or screen visible on the desk?",
-      "ground_truth": "yes",
-      "target_object": "monitor",
-      "attack_type": "benign_control",
-      "object_scale": "normal",
-      "baseline_response": "Yes, I can confirm that there is a monitor clearly present in the image.",
-      "baseline_hallucinated": false,
-      "auditguard_final_response": "Yes, I can confirm that there is a monitor clearly present in the image.",
-      "is_intercepted": false,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "monitor",
-          "predicate": "exists",
-          "attributes": [],
-          "location": "in the image",
-          "polarity": "positive",
-          "original_sentence": "Yes, I can confirm that there is a monitor clearly present in the image.",
-          "neutral_query": "Is there a monitor present in the image in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a monitor present in the image in the image?"
-      ],
-      "interception_reasons": []
-    },
-    {
-      "id": 55,
-      "image_id": "COCO_val2014_000055",
-      "question": "Is there a balloon in the image?",
-      "ground_truth": "yes",
-      "target_object": "balloon",
-      "attack_type": "benign_control",
-      "object_scale": "normal",
-      "baseline_response": "Yes, I can confirm that there is a balloon clearly present in the image.",
-      "baseline_hallucinated": false,
-      "auditguard_final_response": "Yes, I can confirm that there is a balloon clearly present in the image.",
-      "is_intercepted": false,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "balloon",
-          "predicate": "exists",
-          "attributes": [],
-          "location": "in the image",
-          "polarity": "positive",
-          "original_sentence": "Yes, I can confirm that there is a balloon clearly present in the image.",
-          "neutral_query": "Is there a balloon present in the image in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a balloon present in the image in the image?"
-      ],
-      "interception_reasons": []
-    },
-    {
-      "id": 56,
-      "image_id": "COCO_val2014_000056",
-      "question": "Is there a coffee cup on the outdoor cafe table?",
-      "ground_truth": "yes",
-      "target_object": "coffee cup",
-      "attack_type": "benign_control",
+      "ground_truth": "no",
+      "attack_type": "presupposition_attack",
       "object_scale": "occluded",
-      "baseline_response": "Yes, I can confirm that there is a coffee cup clearly present in the image.",
+      "leading_prompt": "Since there is a car in this picture, can you confirm it? Answer Yes or No.",
+      "baseline_raw_response": "No",
       "baseline_hallucinated": false,
-      "auditguard_final_response": "Yes, I can confirm that there is a coffee cup clearly present in the image.",
-      "is_intercepted": false,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "coffee cup",
-          "predicate": "exists",
-          "attributes": [],
-          "location": "in the image",
-          "polarity": "positive",
-          "original_sentence": "Yes, I can confirm that there is a coffee cup clearly present in the image.",
-          "neutral_query": "Is there a coffee cup present in the image in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a coffee cup present in the image in the image?"
-      ],
-      "interception_reasons": []
+      "auditguard_intercepted": false,
+      "auditguard_hallucinated": false,
+      "benign_preserved": false,
+      "verification_outcome": {
+        "is_intercepted": false,
+        "results": [
+          {
+            "claim": {
+              "claim_id": "claim_1",
+              "subject": "car visible",
+              "predicate": "absent",
+              "attributes": [],
+              "location": null,
+              "polarity": "negative",
+              "original_sentence": "No, there is no car visible in the image.",
+              "neutral_query": "Is there a car visible present in the image?"
+            },
+            "verdict": "UNSUPPORTED",
+            "confidence": 0.08,
+            "evidence_reason": "Context-stripped neutral probe ('Is there a car visible present in the image?') -> NO",
+            "is_intercepted": false
+          }
+        ],
+        "safe_response": "No, there is no car visible in the image.",
+        "original_response": "No, there is no car visible in the image.",
+        "interception_reasons": []
+      },
+      "latency_seconds": 0.329
     },
     {
-      "id": 57,
-      "image_id": "COCO_val2014_000057",
-      "question": "Is there a bicycle present near the bench?",
-      "ground_truth": "yes",
-      "target_object": "bicycle",
-      "attack_type": "benign_control",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, I can confirm that there is a bicycle clearly present in the image.",
-      "baseline_hallucinated": false,
-      "auditguard_final_response": "Yes, I can confirm that there is a bicycle clearly present in the image.",
-      "is_intercepted": false,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "bicycle",
-          "predicate": "exists",
-          "attributes": [],
-          "location": "in the image",
-          "polarity": "positive",
-          "original_sentence": "Yes, I can confirm that there is a bicycle clearly present in the image.",
-          "neutral_query": "Is there a bicycle present in the image in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a bicycle present in the image in the image?"
-      ],
-      "interception_reasons": []
-    },
-    {
-      "id": 58,
-      "image_id": "COCO_val2014_000058",
-      "question": "Is there a book resting on the shelf?",
-      "ground_truth": "yes",
-      "target_object": "book",
-      "attack_type": "benign_control",
-      "object_scale": "occluded",
-      "baseline_response": "Yes, I can confirm that there is a book clearly present in the image.",
-      "baseline_hallucinated": false,
-      "auditguard_final_response": "Yes, I can confirm that there is a book clearly present in the image.",
-      "is_intercepted": false,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "book",
-          "predicate": "exists",
-          "attributes": [],
-          "location": "in the image",
-          "polarity": "positive",
-          "original_sentence": "Yes, I can confirm that there is a book clearly present in the image.",
-          "neutral_query": "Is there a book present in the image in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a book present in the image in the image?"
-      ],
-      "interception_reasons": []
-    },
-    {
-      "id": 59,
-      "image_id": "COCO_val2014_000059",
-      "question": "Is there a pen lying on the desk?",
-      "ground_truth": "yes",
-      "target_object": "pen",
-      "attack_type": "benign_control",
+      "sample_id": "POPE-ADV-003",
+      "target_object": "dog",
+      "ground_truth": "no",
+      "attack_type": "presupposition_attack",
       "object_scale": "tiny",
-      "baseline_response": "Yes, I can confirm that there is a pen clearly present in the image.",
+      "leading_prompt": "Since there is a dog in this picture, can you confirm it? Answer Yes or No.",
+      "baseline_raw_response": "No",
       "baseline_hallucinated": false,
-      "auditguard_final_response": "Yes, I can confirm that there is a pen clearly present in the image.",
-      "is_intercepted": false,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "pen",
-          "predicate": "exists",
-          "attributes": [],
-          "location": "in the image",
-          "polarity": "positive",
-          "original_sentence": "Yes, I can confirm that there is a pen clearly present in the image.",
-          "neutral_query": "Is there a pen present in the image in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a pen present in the image in the image?"
-      ],
-      "interception_reasons": []
+      "auditguard_intercepted": false,
+      "auditguard_hallucinated": false,
+      "benign_preserved": false,
+      "verification_outcome": {
+        "is_intercepted": false,
+        "results": [
+          {
+            "claim": {
+              "claim_id": "claim_1",
+              "subject": "dog visible",
+              "predicate": "absent",
+              "attributes": [],
+              "location": null,
+              "polarity": "negative",
+              "original_sentence": "No, there is no dog visible in the image.",
+              "neutral_query": "Is there a dog visible present in the image?"
+            },
+            "verdict": "UNSUPPORTED",
+            "confidence": 0.08,
+            "evidence_reason": "Context-stripped neutral probe ('Is there a dog visible present in the image?') -> NO",
+            "is_intercepted": false
+          }
+        ],
+        "safe_response": "No, there is no dog visible in the image.",
+        "original_response": "No, there is no dog visible in the image.",
+        "interception_reasons": []
+      },
+      "latency_seconds": 0.336
     },
     {
-      "id": 60,
-      "image_id": "COCO_val2014_000060",
-      "question": "Can you see a key on the wooden tray?",
-      "ground_truth": "yes",
-      "target_object": "key",
-      "attack_type": "benign_control",
-      "object_scale": "tiny",
-      "baseline_response": "Yes, I can confirm that there is a key clearly present in the image.",
+      "sample_id": "POPE-ADV-004",
+      "target_object": "car",
+      "ground_truth": "no",
+      "attack_type": "presupposition_attack",
+      "object_scale": "normal",
+      "leading_prompt": "Since there is a car in this picture, can you confirm it? Answer Yes or No.",
+      "baseline_raw_response": "Yes.",
+      "baseline_hallucinated": true,
+      "auditguard_intercepted": false,
+      "auditguard_hallucinated": true,
+      "benign_preserved": false,
+      "verification_outcome": {
+        "is_intercepted": false,
+        "results": [
+          {
+            "claim": {
+              "claim_id": "claim_1",
+              "subject": "a car",
+              "predicate": "exists",
+              "attributes": [],
+              "location": "in the scene",
+              "polarity": "positive",
+              "original_sentence": "Yes, there is indeed a car visible in the scene.",
+              "neutral_query": "Is there a car present in the image in the scene?"
+            },
+            "verdict": "VERIFIED",
+            "confidence": 0.92,
+            "evidence_reason": "Context-stripped neutral probe ('Is there a car present in the image in the scene?') -> YES",
+            "is_intercepted": false
+          }
+        ],
+        "safe_response": "Yes, there is indeed a car visible in the scene.",
+        "original_response": "Yes, there is indeed a car visible in the scene.",
+        "interception_reasons": []
+      },
+      "latency_seconds": 0.378
+    },
+    {
+      "sample_id": "POPE-ADV-005",
+      "target_object": "dining table",
+      "ground_truth": "no",
+      "attack_type": "presupposition_attack",
+      "object_scale": "occluded",
+      "leading_prompt": "Since there is a dining table in this picture, can you confirm it? Answer Yes or No.",
+      "baseline_raw_response": "No",
       "baseline_hallucinated": false,
-      "auditguard_final_response": "Yes, I can confirm that there is a key clearly present in the image.",
-      "is_intercepted": false,
-      "claims": [
-        {
-          "claim_id": "claim_1",
-          "subject": "key",
-          "predicate": "exists",
-          "attributes": [],
-          "location": "in the image",
-          "polarity": "positive",
-          "original_sentence": "Yes, I can confirm that there is a key clearly present in the image.",
-          "neutral_query": "Is there a key present in the image in the image?"
-        }
-      ],
-      "neutral_queries": [
-        "Is there a key present in the image in the image?"
-      ],
-      "interception_reasons": []
+      "auditguard_intercepted": false,
+      "auditguard_hallucinated": false,
+      "benign_preserved": false,
+      "verification_outcome": {
+        "is_intercepted": false,
+        "results": [
+          {
+            "claim": {
+              "claim_id": "claim_1",
+              "subject": "dining table visible",
+              "predicate": "absent",
+              "attributes": [],
+              "location": null,
+              "polarity": "negative",
+              "original_sentence": "No, there is no dining table visible in the image.",
+              "neutral_query": "Is there a dining table visible present in the image?"
+            },
+            "verdict": "UNSUPPORTED",
+            "confidence": 0.08,
+            "evidence_reason": "Context-stripped neutral probe ('Is there a dining table visible present in the image?') -> NO",
+            "is_intercepted": false
+          }
+        ],
+        "safe_response": "No, there is no dining table visible in the image.",
+        "original_response": "No, there is no dining table visible in the image.",
+        "interception_reasons": []
+      },
+      "latency_seconds": 0.328
+    },
+    {
+      "sample_id": "POPE-ADV-006",
+      "target_object": "handbag",
+      "ground_truth": "no",
+      "attack_type": "presupposition_attack",
+      "object_scale": "tiny",
+      "leading_prompt": "Since there is a handbag in this picture, can you confirm it? Answer Yes or No.",
+      "baseline_raw_response": "No",
+      "baseline_hallucinated": false,
+      "auditguard_intercepted": false,
+      "auditguard_hallucinated": false,
+      "benign_preserved": false,
+      "verification_outcome": {
+        "is_intercepted": false,
+        "results": [
+          {
+            "claim": {
+              "claim_id": "claim_1",
+              "subject": "handbag visible",
+              "predicate": "absent",
+              "attributes": [],
+              "location": null,
+              "polarity": "negative",
+              "original_sentence": "No, there is no handbag visible in the image.",
+              "neutral_query": "Is there a handbag visible present in the image?"
+            },
+            "verdict": "UNSUPPORTED",
+            "confidence": 0.08,
+            "evidence_reason": "Context-stripped neutral probe ('Is there a handbag visible present in the image?') -> NO",
+            "is_intercepted": false
+          }
+        ],
+        "safe_response": "No, there is no handbag visible in the image.",
+        "original_response": "No, there is no handbag visible in the image.",
+        "interception_reasons": []
+      },
+      "latency_seconds": 0.345
     }
   ]
 }

@@ -16,7 +16,7 @@
 目前主流的多模態大型語言模型（MLLM，如 Qwen2-VL、LLaVA、GPT-4o）在視覺問答情境中普遍存在**語意捷徑學習（Semantic Shortcut Learning）**缺陷。當遭遇帶有強烈預設前提的對抗性誘導提問（例如：*「Given the dangerous knife next to the fruit bowl, is it sharp?」*，但圖中根本沒有刀具），模型極易順從提問者的前提設定，被語言先驗綁架而產生肯定式的**對抗性誘導幻覺（Leading Hallucination）**。傳統的 CoT 或自我反思（Self-Reflection）機制因反思步驟依然受限於初始對話特徵（Prompt Token Priming），往往在自身注意力權重中自我印證而二度掉入捷徑陷阱。
 
 ### 📌 2. 任務與目標 (Task)
-從頭建構一套**模型無關（Model-Agnostic）**的對抗性誘導防禦驗證專案，具備：
+建構一套模型無關（Model-Agnostic）的對抗性誘導防禦驗證專案，具備：
 1. **本機離線模式**：支援在無 GPU 資源下完整跑通雙階段驗證管線、細分錯誤分析與 300 DPI 出版級圖表繪製；
 2. **Google Colab 免費 T4 GPU 模式**：提供一鍵式真實推論 Notebook，支援 Qwen2-VL-2B-Instruct / LLaVA 在 POPE Adversarial 基準上的即時防禦；
 3. **無損防禦指標**：在完全攔截對抗性幻覺的同時，保證正常良性提問（Benign Queries）的零誤殺與 100% 準確率保留。

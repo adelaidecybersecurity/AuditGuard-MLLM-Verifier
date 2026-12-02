@@ -28,3 +28,10 @@ htmlcov/
 # IDE configs
 .vscode/
 .idea/
+
+# Added: local env, caches, secrets
+.env
+.env.*
+.mypy_cache/
+.ruff_cache/
+*.log

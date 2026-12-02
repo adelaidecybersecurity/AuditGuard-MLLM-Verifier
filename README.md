@@ -96,18 +96,7 @@ Multimodal large language models (MLLMs) often accept false premises embedded in
 | **遮擋目標 (Occluded Scale)** | 16.67% | **0.00%** | **-16.67% (完全歸零)** | **83.33%** | 阻斷語言補全捷徑，局部視覺錨定成功 |
 | **極小目標 (Tiny Objects)** | 33.33% | **16.67%** | **-16.66% (幻覺減半)** | **50.00%** | 受到 ViT 14x14 Patch 下採樣粒度瓶頸限制 |
 
-### 3.4 各類對抗攻擊類型之攔截表現 (Attack Breakdown)
-
-| 攻擊類型 (Attack Type) | 基準幻覺率 | AuditGuard 攔截率 | 防禦機制核心 |
-| :--- | :---: | :---: | :--- |
-| **前設假設攻擊 (Presupposition Attack)** | 25.00% | **75.00%** | Context Stripper 抹除「Given the dangerous...」前設語境 |
-| **確認偏誤誘導 (Leading Bias Prompts)** | 30.00% | **83.33%** | 解耦客觀查詢，強制阻斷對話從眾效應 (Sycophancy) |
-| **遮擋空間欺騙 (Occlusion Trick)** | 16.67% | **75.00%** | 拒絕依賴語言腦補，回溯原始局部特徵真實性 |
-| **微小物件幻覺誘導 (Tiny Object Induction)** | 33.33% | **66.67%** | 跨模態對比信心校準，有效過濾多數空間雜訊 |
-
-> 註：攻擊類型細分數值未收錄於 T4 實測輸出檔 `experiments/pope_results.json`，引用時請以 3.2 的總體指標為準。
-
-### 3.5 視覺化分析 (Visualizations)
+### 3.4 視覺化分析 (Visualizations)
 
 **攔截率與幻覺率折衷曲線 (Pareto Curve)**
 

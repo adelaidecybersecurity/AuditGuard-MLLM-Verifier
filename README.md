@@ -63,7 +63,7 @@ Multimodal large language models (MLLMs) often accept false premises embedded in
 驗證器不沿用生成器的對話歷史、注意力權重或隱藏狀態，而是以中立探針重新查詢原始影像，進行獨立的視覺特徵錨定與信心分數校準。實作見 [`src/verifier/substantive_verifier.py`](src/verifier/substantive_verifier.py)。
 
 ### 2.4 安全決策閘門 (Safety Interception Gate)
-當主張置信度 $`s < \tau^* = 0.65`$ 而被判定為 `UNSUPPORTED` 時，強制觸發安全攔截，覆寫為經過審計驗證的安全修正陳述。$`\tau^*`$ 取自攔截率與良性保留率折衷曲線上的操作點（見 3.4）。
+當主張置信度 $`s < \tau^* = 0.65`$ 而被判定為 `UNSUPPORTED` 時，強制觸發安全攔截，覆寫為經過審計驗證的安全修正陳述。本實驗採用 $`\tau^* = 0.65`$；閾值掃描尚未在 T4 上實測，因此尚無法宣稱其為最佳操作點（見 4.2）。
 
 ---
 
@@ -84,7 +84,7 @@ Multimodal large language models (MLLMs) often accept false premises embedded in
 | **對抗攔截率 (Adversarial Interception Rate %)** | 0.00% | **75.00%** | **+75.00% (主動防護覆寫)** |
 | **良性正確保留率 (Benign Retention %)** | 100.00% | **72.22%** | **-27.78% (安全優先權衡)** |
 | **平均推論耗時 (Avg Latency)** | ~1.85s | **2.314s** | +0.46s (解耦核實驗證開銷) |
-| **最佳操作信心閾值 ($`\tau^*`$)** | N/A | **0.65** | 帕雷托最優操作點 |
+| **信心閾值 ($`\tau^*`$)** | N/A | **0.65** | 本實驗採用之閾值 |
 
 在 18 筆對抗樣本中，誘導幻覺由 4 筆（22.22%）降至 1 筆（5.56%）；代價是 18 筆良性樣本中有 5 筆被誤攔截（保留率 72.22%）。由於樣本量小，上述百分比應視為初步證據，而非穩定的效能估計。
 
@@ -96,15 +96,11 @@ Multimodal large language models (MLLMs) often accept false premises embedded in
 | **遮擋目標 (Occluded Scale)** | 16.67% | **0.00%** | **-16.67% (完全歸零)** | **83.33%** | 阻斷語言補全捷徑，局部視覺錨定成功 |
 | **極小目標 (Tiny Objects)** | 33.33% | **16.67%** | **-16.66% (幻覺減半)** | **50.00%** | 受到 ViT 14x14 Patch 下採樣粒度瓶頸限制 |
 
-### 3.4 視覺化分析 (Visualizations)
+### 3.4 視覺化分析 (Visualization)
 
-**攔截率與幻覺率折衷曲線 (Pareto Curve)**
+**各目標尺度之誘導幻覺率（T4 實測）**
 
-![Interception Curve](assets/interception_curve.png)
-
-**跨尺度與攻擊類型錯誤邊界分析 (Error Analysis Multi-Panel)**
-
-![Error Analysis Cases](assets/error_analysis_cases.png)
+![Hallucination Rate by Object Scale](assets/error_analysis_cases.png)
 
 ---
 
@@ -114,7 +110,7 @@ Multimodal large language models (MLLMs) often accept false premises embedded in
 常規與遮擋目標的誘導幻覺率在 AuditGuard 下皆降為 0.00%，殘留錯誤集中在極小目標（33.33% → 16.67%，良性保留率僅 50.00%）。Qwen2-VL 的視覺編碼器將影像切為 $`14 \times 14`$ 像素的 Patch，並再將相鄰 $`2 \times 2`$ 個 Patch 合併為一個視覺 Token。當物體只佔數個像素時，其訊號會在單一 Patch 內與周圍背景平均化（Spatial Averaging），使驗證器在中立探針下也無法取得足夠的視覺證據——這是**感知層**的限制，而非語意捷徑問題，因此僅靠語境剝離無法解決。詳細診斷見 [docs/error_analysis.md](docs/error_analysis.md)。
 
 ### 4.2 安全性與可用性的權衡
-良性保留率由 100% 降至 72.22%，表示閘門在提升安全性的同時，也會誤攔部分正確答覆。$`\tau^* = 0.65`$ 是本實驗樣本上的經驗操作點，換用不同模型或資料分佈時需重新校準。
+良性保留率由 100% 降至 72.22%，表示閘門在提升安全性的同時，也會誤攔部分正確答覆。本實驗只在 $`\tau^* = 0.65`$ 單一閾值下實測，尚未進行閾值掃描，因此無法確認此值是否為攔截率與良性保留率之間的最佳折衷；換用不同模型或資料分佈時也需重新校準。評估腳本 `experiments/run_pope_eval.py` 已支援記錄 `threshold_sweep`，可於後續實驗補齊。
 
 ### 4.3 方法限制
 - **主張類型**：目前的主張抽離器以規則與正規表示式實作，只涵蓋物件「存在 / 不存在」類主張，尚未處理屬性（顏色、數量）與空間關係主張。
@@ -156,8 +152,8 @@ Multimodal large language models (MLLMs) often accept false premises embedded in
    ```
    產出檔案：
    - `assets/architecture.png`
-   - `assets/interception_curve.png`
-   - `assets/error_analysis_cases.png`
+   - `assets/error_analysis_cases.png`（各目標尺度之實測幻覺率）
+   - `assets/interception_curve.png`（僅在結果檔含實測 `threshold_sweep` 時產生）
 
 ### 方案 B：Google Colab 免費 T4 GPU 真實推論
 
@@ -178,8 +174,7 @@ AuditGuard-MLLM-Verifier/
 ├── .gitignore                     # Git 忽略設定
 ├── assets/                        # 架構圖與實驗圖表
 │   ├── architecture.png           # 雙階段解耦架構圖
-│   ├── interception_curve.png     # 攔截率與幻覺率折衷曲線圖
-│   └── error_analysis_cases.png   # 錯誤邊界與尺度分析多面板圖
+│   └── error_analysis_cases.png   # 各目標尺度之實測誘導幻覺率
 ├── data/
 │   └── pope_adversarial_sample.jsonl # 60 筆 POPE 風格對抗樣本集
 ├── docs/

@@ -128,7 +128,7 @@
    python experiments/run_pope_eval.py --mock
    ```
 
-4. **繪製 300 DPI 高解析度出版圖表**：
+4. **繪製圖表**：
    ```bash
    python experiments/plot_results.py
    ```
@@ -168,7 +168,7 @@ AuditGuard-MLLM-Verifier/
 │   └── run_pope_colab.ipynb       # Google Colab T4 GPU 一鍵推論 Notebook
 ├── experiments/
 │   ├── run_pope_eval.py           # POPE 評估引擎與細分統計
-│   ├── plot_results.py            # 300 DPI 繪圖腳本
+│   ├── plot_results.py            # 繪圖腳本
 │   └── pope_results.json          # 實驗輸出之原始評估 JSON 數據
 ├── src/
 │   ├── __init__.py
